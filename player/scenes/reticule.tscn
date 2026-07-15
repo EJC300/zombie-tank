@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c83kgvrbbssjw"]
+
+[ext_resource type="Texture2D" uid="uid://c7s2uuntg65t" path="res://player/art/reticule.png" id="1_axi45"]
+[ext_resource type="Script" uid="uid://clskn5xvw6yhg" path="res://player/scripts/cursor.gd" id="1_j4sqy"]
+
+[node name="Reticule" type="Node2D" unique_id=1219325226]
+script = ExtResource("1_j4sqy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1628503787]
+self_modulate = Color(1, 1, 0, 0.43529412)
+scale = Vector2(0.127, 0.122)
+texture = ExtResource("1_axi45")

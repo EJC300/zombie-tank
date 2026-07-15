@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://b3e1b6ejlq0h1"]
+
+[ext_resource type="Script" uid="uid://c8qujsjb5up1r" path="res://level/scripts/level_scroller.gd" id="1_5s85p"]
+[ext_resource type="PackedScene" uid="uid://38qipi3fyuop" path="res://level/scenes/dirt_scroll.tscn" id="3_cwx4m"]
+[ext_resource type="Script" uid="uid://crlcjhkdquqgs" path="res://level/scripts/ruin_spawner.gd" id="3_u750a"]
+[ext_resource type="Shader" uid="uid://cn4eppnysub08" path="res://level/shaders/scroll_uv.gdshader" id="4_cwx4m"]
+[ext_resource type="PackedScene" uid="uid://dbv4knpire2mn" path="res://enemies/zombie.tscn" id="7_i7s07"]
+[ext_resource type="Script" uid="uid://dx4njye7yiu8l" path="res://enemies/script/zombie_spawn.gd" id="8_mrm38"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xerh7"]
+shader = ExtResource("4_cwx4m")
+shader_parameter/speed = 1.0
+
+[sub_resource type="Curve2D" id="Curve2D_cwx4m"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 592, 437, 0, 0, 0, 0, 598, -443)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_i7s07"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -576, -438, 0, 0, 0, 0, 588, -443, 0, 0, 0, 0, 583, 429, 0, 0, 0, 0, -592, 438, 0, 0, 0, 0, -576, -438)
+}
+point_count = 5
+
+[node name="Level" type="Node2D" unique_id=1901603318 node_paths=PackedStringArray("test_target")]
+script = ExtResource("1_5s85p")
+test_target = NodePath("Marker2D")
+speed = 5.0
+zombie_spawn_rate = 5.0
+
+[node name="dirt_scroll" parent="." unique_id=1368559105 instance=ExtResource("3_cwx4m")]
+material = SubResource("ShaderMaterial_xerh7")
+
+[node name="ruin_spawn" type="Path2D" parent="." unique_id=727564227]
+curve = SubResource("Curve2D_cwx4m")
+script = ExtResource("3_u750a")
+
+[node name="SpawnTimer" type="Timer" parent="ruin_spawn" unique_id=345345580]
+autostart = true
+
+[node name="SpawnLocation" type="PathFollow2D" parent="ruin_spawn" unique_id=1239215996]
+position = Vector2(592, 437)
+rotation = -1.5639782
+
+[node name="PlayerCamera" type="Camera2D" parent="." unique_id=1436119053]
+
+[node name="Zombie" parent="." unique_id=1142980463 instance=ExtResource("7_i7s07")]
+position = Vector2(-243, 103)
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=840513182]
+position = Vector2(42.09, -45)
+
+[node name="ZombieSpawn" type="Path2D" parent="." unique_id=1501779918]
+curve = SubResource("Curve2D_i7s07")
+script = ExtResource("8_mrm38")
+spawn_count = 15.0
+
+[node name="SpawnLocation" type="PathFollow2D" parent="ZombieSpawn" unique_id=1984880798]
+position = Vector2(-576, -438)
+rotation = -0.004295506
+
+[node name="SpawnTimer" type="Timer" parent="ZombieSpawn" unique_id=189412274]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="ruin_spawn/SpawnTimer" to="ruin_spawn" method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="ZombieSpawn/SpawnTimer" to="ZombieSpawn" method="_on_spawn_timer_timeout"]

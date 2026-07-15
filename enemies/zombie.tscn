@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dbv4knpire2mn"]
+
+[ext_resource type="Script" uid="uid://dwl6pu02mq135" path="res://enemies/script/zombie.gd" id="1_ujw3w"]
+[ext_resource type="Texture2D" uid="uid://gpymhdti7a0k" path="res://enemies/art/Zombie.png" id="2_c8iql"]
+[ext_resource type="Script" uid="uid://6clpfjh66cg5" path="res://enemies/zombie_mover.gd" id="3_c8iql"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 9.0
+
+[node name="Zombie" type="CharacterBody2D" unique_id=1142980463]
+script = ExtResource("1_ujw3w")
+
+[node name="Zombie" type="Sprite2D" parent="." unique_id=2033568173]
+position = Vector2(-2, -1.1920929e-07)
+rotation = -1.5707964
+scale = Vector2(0.058704372, 0.054595202)
+texture = ExtResource("2_c8iql")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=904050152]
+shape = SubResource("CircleShape2D_g4v7s")
+metadata/_edit_group_ = true
+
+[node name="ZombieMover" type="Node" parent="." unique_id=2013667009]
+script = ExtResource("3_c8iql")
+move_speed = 25.0
+metadata/_custom_type_script = "uid://8co5j87mepj4"

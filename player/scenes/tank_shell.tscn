@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://ce74gcxueeuhk"]
+
+[ext_resource type="Texture2D" uid="uid://bv6xvnnb35imd" path="res://player/art/tankshell.png" id="1_jxc8u"]
+[ext_resource type="Script" uid="uid://cndub7yuvorgx" path="res://player/scripts/tank_shell.gd" id="1_tqesl"]
+
+[node name="TankShell" type="Node2D" unique_id=1527725509]
+script = ExtResource("1_tqesl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1130040702]
+scale = Vector2(0.115, 0.115)
+texture = ExtResource("1_jxc8u")

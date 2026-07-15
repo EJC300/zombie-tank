@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://d52eq0byvmkv"]
+
+[ext_resource type="Texture2D" uid="uid://tb3rfdhyjfy8" path="res://player/art/rod.png" id="1_7q4fd"]
+[ext_resource type="Script" uid="uid://cv2n552xsj3l7" path="res://player/scenes/player_turret.gd" id="1_57qmk"]
+
+[node name="PlayerTurret" type="Node2D" unique_id=1623695657]
+script = ExtResource("1_57qmk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1207016519]
+position = Vector2(52, 7)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("1_7q4fd")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=1689572025]
+position = Vector2(118, 0)
+
+[node name="CannonFire" type="RayCast2D" parent="." unique_id=833888500]
+
+[node name="FireRateTimer" type="Timer" parent="." unique_id=1079509895]
+autostart = true
+
+[connection signal="timeout" from="FireRateTimer" to="." method="_on_fire_rate_timer_timeout"]

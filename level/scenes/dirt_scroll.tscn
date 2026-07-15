@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://38qipi3fyuop"]
+
+[ext_resource type="Shader" uid="uid://cn4eppnysub08" path="res://level/shaders/scroll_uv.gdshader" id="1_cuidg"]
+[ext_resource type="Texture2D" uid="uid://dajg3rradifku" path="res://level/art/CartoonDirt.png" id="1_muqo1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xerh7"]
+shader = ExtResource("1_cuidg")
+shader_parameter/speed = 0.1
+
+[node name="dirt_scroll" type="Sprite2D" unique_id=1368559105]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_xerh7")
+texture = ExtResource("1_muqo1")
